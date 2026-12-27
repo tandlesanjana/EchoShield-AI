@@ -1,173 +1,154 @@
-﻿<div align="center">
+# EchoShield AI
 
-# 🛡️ EchoShield AI
+**Speech enhancement prototype for defence communication**
 
-**Real-Time Full-Band (48kHz) Speech Enhancement & Noise Suppression Engine**
+EchoShield AI is a hackathon project exploring ways to improve speech intelligibility in noisy communication environments. This repository contains a Python-based audio-enhancement implementation with a browser interface and command-line utilities for processing recordings.
 
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE-MIT)
-[![Sample Rate](https://img.shields.io/badge/Audio-48kHz%20Full--Band-green.svg)](https://github.com/VVikasKumar01/EchoShield-AI)
+> **Implementation note:** The code currently present in this repository uses a DeepFilterNet-based speech-enhancement pipeline. It should not be described as an LMS/NLMS adaptive-noise-cancellation implementation unless those algorithms are added to, and verified in, this codebase. The repository documentation below describes the implementation that is actually included.
 
-*EchoShield is an advanced, ultra-low latency AI speech enhancement system designed to eliminate background noise, reverberation, and unwanted acoustic artifacts in real time while preserving crystal-clear voice fidelity.*
+## Project context
 
----
-</div>
+- **Project:** AI/ML-Enabled Adaptive Noise Cancellation for Defence Communication
+- **Project identity:** EchoShield AI
+- **Hackathon:** India–Japan Hackathon 2026 — Finalist
+- **Team:** Team Echo Shield
+- **Problem statement/reference:** SIH26052 (include this identifier only where it matches the official problem-statement record)
 
-## 🌟 Key Features
+The project addresses the challenge of maintaining clear voice communication in environments affected by background noise. The repository provides a speech-enhancement prototype intended for experimentation and demonstration; it is not a certified defence or operational communications system.
 
-- 🎧 **Full-Band 48kHz Audio Quality**: Studio-grade speech enhancement supporting high-fidelity 48 kHz sampling rate.
-- ⚡ **Ultra-Low Latency & Real-Time Processing**: Frame-by-frame deep filtering optimized for minimal CPU/GPU overhead.
-- 🌐 **Modern Interactive Web Dashboard**: Built-in dark/light UI to upload audio, record voice, inspect waveforms, and compare before/after results with one click.
-- 🎙️ **Live Virtual Microphone Filter**: Stream AI-cleaned voice directly into **Zoom, Google Meet, Discord, Microsoft Teams, Skype, OBS**, and more.
-- 🔴 **Record & Auto-Enhance CLI**: Instantly record live from your microphone and get side-by-side raw and enhanced WAV outputs.
-- 📁 **Batch File Processing**: Clean entire directories or multiple audio files (`.wav`, `.mp3`, `.m4a`, `.flac`, `.ogg`, `.webm`) in one command.
-- 🧠 **Deep Filtering Architecture**: State-of-the-art ERB filterbank + complex linear prediction + deep perceptual convolutional recurrent network.
+## What is included in this repository
 
----
+- **Audio enhancement:** Python utilities that run the included DeepFilterNet-based enhancement pipeline.
+- **Web interface:** A browser-based interface for submitting audio and comparing input and enhanced output.
+- **Microphone recording:** A utility to record microphone audio and save the original and processed recordings.
+- **Live audio processing:** A script for experimenting with microphone-stream enhancement and virtual audio routing.
+- **Batch processing:** A command-line utility for processing audio files or folders.
 
-## 🚀 Quick Start & Installation
+Feature availability and performance depend on the local environment, audio devices, model files, and configuration.
 
-### 1. Clone the Repository
+## Technical overview
+
+The current implementation is based on DeepFilterNet-style neural speech enhancement. It processes audio using a learned filtering model rather than a verified LMS/NLMS adaptive-filter pipeline.
+
+The broader project concept explores adaptive noise reduction for communication scenarios. Any additional components—such as LMS/NLMS filtering, STFT-based analysis, acoustic-state estimation, adaptive fusion, or defence-specific integration—should be documented here only after they are implemented and tested in this repository.
+
+## Repository structure
+
+```text
+EchoShield-AI/
+├── EchoShield/             # Speech-enhancement package
+├── models/                 # Model assets/configuration
+├── web_app.py              # Browser-based interface
+├── record_and_enhance.py   # Microphone recording and enhancement
+├── live_deepfilter.py      # Live microphone processing
+├── run_deepfilter.py       # Command-line file/folder processing
+├── requirements.txt        # Python dependencies
+├── assets/                 # Project assets
+└── README.md
+```
+
+The repository may contain additional supporting folders and build files; consult the source tree for the current complete layout.
+
+## Getting started
+
+### 1. Clone the repository
+
 ```bash
-git clone https://github.com/VVikasKumar01/EchoShield-AI.git
+git clone https://github.com/tandlesanjana/EchoShield-AI.git
 cd EchoShield-AI
 ```
 
-### 2. Set Up Virtual Environment (Recommended)
+### 2. Create and activate a virtual environment
 
 **Windows (PowerShell):**
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
 **Linux / macOS:**
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### 3. Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
----
+Some features may require additional system audio dependencies or compatible audio devices. Check the relevant script and dependency documentation for platform-specific requirements.
 
-## 🎯 How to Run
+## Running the application
 
-### Mode 1: Interactive Web Dashboard (Recommended)
-Launch the modern web UI accessible from your browser:
+### Browser interface
+
 ```bash
 python web_app.py
 ```
-Or specify a custom port:
-```bash
-python web_app.py 7860
-```
-Open your browser at **`http://localhost:7860`** to:
-1. Drag & drop audio files (WAV, MP3, FLAC, M4A, etc.) to enhance instantly.
-2. Record directly in your browser with real-time waveform inspection.
-3. Download clean, noise-free enhanced audio files.
 
----
+If the application reports a local URL, open that address in your browser.
 
-### Mode 2: Record Live Voice & Auto-Enhance (CLI)
-Record your voice from your physical microphone and save both raw & enhanced WAV files:
+### Record and enhance microphone audio
+
 ```bash
-# Record for 5 seconds (default)
 python record_and_enhance.py
-
-# Record for 10 seconds
-python record_and_enhance.py --duration 10
-
-# Record using a specific microphone device
-python record_and_enhance.py --duration 5 --device "Microphone Array"
 ```
-The output files will be automatically saved in the `results/` directory:
-- `results/recording_raw_<timestamp>.wav` (Original input)
-- `results/recording_enhanced_<timestamp>.wav` (Cleaned voice)
 
----
+See the script's help output for supported recording options:
 
-### Mode 3: Live Real-Time Microphone Filter (Calls & Meetings)
-Filter your microphone live while you speak:
-
-#### Option A: Self-Monitoring (Listen to yourself)
-Hear your filtered voice in your headphones in real-time:
 ```bash
-python live_deepfilter.py --hear-myself
+python record_and_enhance.py --help
 ```
 
-#### Option B: Route into Zoom / Google Meet / Discord / OBS
-1. Install a virtual audio cable (e.g. [VB-Audio Virtual Cable](https://vb-audio.com/Cable/)).
-2. Run EchoShield with the virtual cable as output:
-   ```bash
-   python live_deepfilter.py --out-device "CABLE Input"
-   ```
-3. In Zoom / Discord / Google Meet / OBS, select **"CABLE Output (VB-Audio Virtual Cable)"** as your input microphone.
+### Live microphone enhancement
 
----
-
-### Mode 4: Batch Process Existing Audio Files
-Enhance a single file or an entire folder of recordings:
 ```bash
-# Enhance a single file
-python run_deepfilter.py input_noisy.wav
-
-# Enhance all audio files in a directory and save to an output folder
-python run_deepfilter.py -i path/to/noisy_folder -o path/to/clean_output
+python live_deepfilter.py --help
 ```
 
----
+Live routing depends on the audio devices and virtual audio drivers installed on your computer.
 
-## 📂 Project Structure
+### Process an audio file
 
-```
-EchoShield-AI/
-├── EchoShield/               # Core deep filtering enhancement engine (df package)
-│   ├── enhance.py            # Enhancement pipeline & model loading
-│   ├── modules.py            # Neural network architectures
-│   ├── io.py                 # 48kHz audio I/O & resampling utilities
-│   └── config.py             # Model configuration & hyperparameters
-├── models/                   # Pre-trained deep filtering models
-├── web_app.py                # Modern Web UI interface (HTML5 / Audio API)
-├── record_and_enhance.py     # Live microphone recording & instant enhancement tool
-├── live_deepfilter.py        # Real-time streaming microphone noise filter
-├── run_deepfilter.py         # Batch file enhancement CLI utility
-├── requirements.txt          # Python dependencies
-└── README.md                 # Project documentation
+```bash
+python run_deepfilter.py --help
 ```
 
----
+Use the command-line options shown by the script for input files, folders, and output locations.
 
-## ⚙️ Hardware & Performance
+## Evaluation
 
-| Mode | Processing Latency | Sample Rate | CPU / GPU Overhead |
-|---|---|---|---|
-| **Real-Time Stream** | ~10 - 20 ms | 48 kHz (Full Band) | < 15% Single CPU Core |
-| **File / Web Processing**| ~10x Real-Time (Faster than playback) | 48 kHz (Full Band) | Optimized PyTorch Execution |
+Speech-enhancement quality should be evaluated using reproducible test recordings and clearly stated test conditions. Relevant measures for this project may include:
 
----
+- **SNR:** signal-to-noise ratio.
+- **SI-SNR:** scale-invariant signal-to-noise ratio.
+- **STOI:** short-time objective intelligibility.
+- **PESQ:** perceptual evaluation of speech quality, where applicable and used in accordance with its licensing and usage requirements.
 
-## 🤝 Contributing
+No latency, CPU-utilization, or quality-improvement figures are claimed here. Add numerical results only after running documented tests and recording the hardware, sample rate, test data, baseline, and measurement procedure.
 
-Contributions are always welcome!
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+## Team and contributions
 
----
+**Team Echo Shield** — India–Japan Hackathon 2026 finalist.
 
-## 📄 License
+Add each team member's name and their actual contribution here. Do not attribute the entire codebase or upstream model implementation to an individual unless that accurately reflects the work.
 
-Distributed under the MIT License and Apache 2.0. See `LICENSE-MIT` and `LICENSE-APACHE` for more information.
+## Acknowledgements and third-party components
 
----
+This repository includes a DeepFilterNet-based speech-enhancement codebase. DeepFilterNet and its contributors should be credited for the upstream work. Review the applicable upstream notices and retain all required copyright and license notices when using or modifying those components.
 
-<div align="center">
-Made with ❤️ by <a href="https://github.com/VVikasKumar01">Vikas Kumar</a>
-</div>
+This repository includes MIT and Apache 2.0 license files. Refer to those files and the notices accompanying individual third-party components for the applicable terms; do not assume one license automatically covers every asset or dependency.
+
+## Limitations
+
+- This is a prototype for research and demonstration, not a certified defence communications product.
+- Real-time performance and audio quality have not been independently benchmarked in this README.
+- The current code should not be represented as implementing algorithms or integrations that are not present and tested in the repository.
+
+## License
+
+See the repository's `LICENSE-MIT`, `LICENSE-APACHE`, and `LICENSE` files, along with third-party notices, for licensing details.
