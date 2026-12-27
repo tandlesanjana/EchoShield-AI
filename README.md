@@ -49,7 +49,7 @@ The system is designed to take noisy communication audio, analyse the acoustic e
 ```mermaid
 %%{init: {"flowchart": {"htmlLabels": true, "nodeSpacing": 70, "rankSpacing": 95, "padding": 30, "curve": "basis"}, "themeVariables": {"fontSize": "14px"}}}%%
 flowchart LR
-    A["<b><span style="font-weight:900;">INPUT</span></b><br/>Primary<br/>microphone<br/>Speech +<br/>environmental<br/>noise"] --> B["<b><span style="font-family:Arial Black,Arial,sans-serif;font-weight:900;color:#111827;">PROCESSING</span></b><br/>Preprocessing<br/>Acoustic analysis<br/>AI enhancement<br/>Adaptive DSP"]
+    A["<strong>INPUT</strong><br/>Primary<br/>microphone<br/>Speech +<br/>environmental<br/>noise"] --> B["<b><span style="font-family:Arial Black,Arial,sans-serif;font-weight:900;color:#111827;">PROCESSING</span></b><br/>Preprocessing<br/>Acoustic analysis<br/>AI enhancement<br/>Adaptive DSP"]
     R["<b><span style="font-family:Arial Black,Arial,sans-serif;font-weight:900;color:#111827;">OPTIONAL</span></b><br/>Reference mic<br/>Correlated<br/>noise"] -.-> B
     B --> C["<b><span style="font-family:Arial Black,Arial,sans-serif;font-weight:900;color:#111827;">OUTPUT</span></b><br/>Reconstructed<br/>enhanced<br/>speech"]
     style A fill:#dceef2,stroke:#287184,color:#000000
@@ -71,7 +71,7 @@ The following workflow shows how the main components are intended to work togeth
 ```mermaid
 %%{init: {"flowchart": {"htmlLabels": true, "nodeSpacing": 65, "rankSpacing": 85, "padding": 42, "curve": "basis"}, "themeVariables": {"fontSize": "14px"}}}%%
 flowchart TD
-    A["<b><span style="font-weight:900;">AUDIO INPUT</span></b><br/>Primary microphone<br/>Speech + noise"] --> B["<b><span style="font-family:Arial Black,Arial,sans-serif;font-weight:900;color:#111827;">PREPROCESSING</span></b><br/>Audio framing<br/>Time-frequency<br/>analysis"]
+    A["<strong>AUDIO INPUT</strong><br/>Primary microphone<br/>Speech + noise"] --> B["<b><span style="font-family:Arial Black,Arial,sans-serif;font-weight:900;color:#111827;">PREPROCESSING</span></b><br/>Audio framing<br/>Time-frequency<br/>analysis"]
     R["<b><span style="font-family:Arial Black,Arial,sans-serif;font-weight:900;color:#ffffff;">OPTIONAL<br/>REFERENCE INPUT</span></b><br/>Environmental noise"] --> D
     B --> C["<b><span style="font-family:Arial Black,Arial,sans-serif;font-weight:900;color:#111827;">ACOUSTIC<br/>ANALYSIS</span></b><br/>Noise classification<br/>Transient detection"]
     C --> E["<b><span style="font-family:Arial Black,Arial,sans-serif;font-weight:900;color:#111827;">AI ENHANCEMENT</span></b><br/>DeepFilterNet<br/>Speech enhancement"]
