@@ -78,7 +78,8 @@ flowchart TD
     C --> D["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>ADAPTIVE<br/>DSP</span></strong><br/>Sub-band NLMS<br/>Suitable reference"]
     E --> F["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>FUSION<br/>STAGE</span></strong><br/>Combine enhancement<br/>outputs"]
     D --> F
-    F --> G["<strong><span style='font-family:Arial Black,Arial,sans-serif;font-size:9px;color:#36454F;'>AUDIO<br/>RECONSTRUCTION</span></strong>"]
+    F --> G["<strong><span style='font-family:Arial Black,Arial,sans-serif;font-size:12px;color:#36454F;'>AUDIO<br/>RECONSTRUCTION</span></strong>"]
+    style G min-width:280px
     G --> H["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>ENHANCED<br/>SPEECH<br/>OUTPUT</span></strong>"]
     I["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>IMPULSE<br/>PROTECTION</span></strong><br/>Sudden high-energy<br/>peaks"] -.-> E
     style A fill:#dceef2,stroke:#287184,color:#36454F
