@@ -42,27 +42,63 @@ The approach combines two complementary paths:
 
 Noise classification and impulse protection are additional parts of the design. A fusion stage is intended to combine the outputs according to the current acoustic condition, followed by audio reconstruction.
 
-## 🔄 Intended processing flow
+## 📥 System overview: Input → Processing → Output
 
-```text
-Primary microphone ──> Audio preprocessing ──> Noise analysis
-                                                   │
-                         ┌─────────────────────────┤
-                         │                         │
-                  AI speech enhancement      Adaptive DSP (NLMS)
-                         │                  (when reference is available)
-                         └────────────┬────────────┘
-                                      │
-                              Adaptive fusion
-                                      │
-                              Audio reconstruction
-                                      │
-                              Enhanced speech output
+The system is designed to take noisy communication audio, analyse the acoustic environment, apply suitable enhancement methods and produce clearer speech.
 
-Optional reference microphone ──> Reference signal for adaptive DSP
+```mermaid
+flowchart LR
+    A["INPUT<br/>Primary microphone<br/>Speech + environmental noise"] --> B["PROCESSING<br/>Preprocessing + acoustic analysis<br/>AI enhancement + adaptive DSP"]
+    R["Optional reference microphone<br/>Correlated environmental noise"] -.-> B
+    B --> C["OUTPUT<br/>Reconstructed enhanced speech"]
+    style A fill:#dceef2,stroke:#287184,color:#102a33
+    style B fill:#e8e4f4,stroke:#65558a,color:#241d35
+    style C fill:#e2f0e5,stroke:#39734b,color:#173321
+    style R fill:#f4eee0,stroke:#94753b,color:#382d16
 ```
 
-This diagram represents the **intended architecture**. It is not a claim that every stage is already connected in a working end-to-end application.
+| Stage | What happens |
+|---|---|
+| **Input** | The primary microphone captures speech together with surrounding noise. An optional reference microphone may capture noise correlated with the unwanted sound. |
+| **Processing** | Audio is prepared for analysis. Noise conditions are identified, and AI-based enhancement and adaptive DSP are the proposed complementary processing paths. |
+| **Output** | The processed audio is reconstructed as an enhanced speech signal for clearer listening and communication. |
+
+## 🔄 Proposed system workflow
+
+The following workflow shows how the main components are intended to work together. It expands the processing stage above and makes the role of each module clearer.
+
+```mermaid
+flowchart TD
+    A["Audio input<br/>Primary microphone: speech + noise"] --> B["Preprocessing<br/>Audio framing and time-frequency analysis"]
+    R["Optional reference input<br/>Environmental noise"] --> D
+    B --> C["Acoustic analysis<br/>Noise classification + transient detection"]
+    C --> E["AI enhancement path<br/>DeepFilterNet-based speech enhancement"]
+    C --> D["Adaptive DSP path<br/>Sub-band NLMS using a suitable reference"]
+    E --> F["Fusion stage<br/>Combine enhancement paths"]
+    D --> F
+    F --> G["Audio reconstruction"]
+    G --> H["Enhanced speech output"]
+    I["Impulse protection<br/>Handles sudden high-energy peaks"] -.-> E
+    style A fill:#dceef2,stroke:#287184,color:#102a33
+    style B fill:#edf1f5,stroke:#64748b,color:#1e293b
+    style C fill:#f4eee0,stroke:#94753b,color:#382d16
+    style D fill:#e8e4f4,stroke:#65558a,color:#241d35
+    style E fill:#e8e4f4,stroke:#65558a,color:#241d35
+    style F fill:#f4e5eb,stroke:#9b5871,color:#3d1f2c
+    style G fill:#edf1f5,stroke:#64748b,color:#1e293b
+    style H fill:#e2f0e5,stroke:#39734b,color:#173321
+```
+
+**How to read the workflow:**
+
+1. **Capture:** the primary microphone receives the speaker's voice along with background noise. A separate reference input is optional and is intended to help adaptive filtering.
+2. **Prepare and analyse:** the audio is prepared for processing; noise classification distinguishes broad stationary, non-stationary and impulsive conditions.
+3. **Enhance:** the AI path uses DeepFilterNet-based speech enhancement. The adaptive DSP path uses sub-band NLMS when a suitable reference signal is available.
+4. **Combine:** an adaptive fusion stage is proposed to combine the outputs. The current fusion implementation still requires correction and validation.
+5. **Reconstruct:** the resulting signal is converted back into audio to produce the intended enhanced speech output.
+
+> **Implementation note:** These diagrams describe the proposed system workflow, not a fully integrated working pipeline. The repository contains several of these modules, but the complete custom processing flow has not yet been verified in the standard application.
+
 
 ## ⚙️ Main technical components
 
