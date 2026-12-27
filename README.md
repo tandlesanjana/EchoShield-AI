@@ -79,7 +79,7 @@ flowchart TD
     E --> F["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>FUSION STAGE</span></strong><br/>Combine enhancement<br/>outputs"]
     D --> F
     F --> G["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>AUDIO<br/>RECONSTRUCTION</span></strong>"]
-    G --> H["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>ENHANCED SPEECH<br/>OUTPUT</span></strong>"]
+    G --> H["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>ENHANCED<br/>SPEECH<br/>OUTPUT</span></strong>"]
     I["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>IMPULSE<br/>PROTECTION</span></strong><br/>Sudden high-energy<br/>peaks"] -.-> E
     style A fill:#dceef2,stroke:#287184,color:#36454F
     style B fill:#edf1f5,stroke:#64748b,color:#36454F
