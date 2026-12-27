@@ -1,38 +1,83 @@
-# EchoShield AI
+<!-- EchoShield AI | README -->
+<div align="center">
 
-**Speech enhancement prototype for defence communication**
+# ◈ EchoShield AI
 
-EchoShield AI is a hackathon project exploring ways to improve speech intelligibility in noisy communication environments. This repository contains a Python-based audio-enhancement implementation with a browser interface and command-line utilities for processing recordings.
+### AI-powered speech enhancement for clearer communication in noisy environments
 
-> **Implementation note:** The code currently present in this repository uses a DeepFilterNet-based speech-enhancement pipeline. It should not be described as an LMS/NLMS adaptive-noise-cancellation implementation unless those algorithms are added to, and verified in, this codebase. The repository documentation below describes the implementation that is actually included.
+**A speech-enhancement prototype developed in the context of defence communication.**
 
-## Project context
+![Python](https://img.shields.io/badge/Python-audio%20processing-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Project](https://img.shields.io/badge/Project-prototype-0F766E?style=for-the-badge)
+![Hackathon](https://img.shields.io/badge/India%E2%80%93Japan%20Hackathon-2026%20Finalist-B45309?style=for-the-badge)
 
-- **Project:** AI/ML-Enabled Adaptive Noise Cancellation for Defence Communication
-- **Project identity:** EchoShield AI
-- **Hackathon:** India–Japan Hackathon 2026 — Finalist
-- **Team:** Team Echo Shield
-- **Problem statement/reference:** SIH26052 (include this identifier only where it matches the official problem-statement record)
+*Turning noisy audio into clearer speech.*
 
-The project addresses the challenge of maintaining clear voice communication in environments affected by background noise. The repository provides a speech-enhancement prototype intended for experimentation and demonstration; it is not a certified defence or operational communications system.
+</div>
 
-## What is included in this repository
+---
 
-- **Audio enhancement:** Python utilities that run the included DeepFilterNet-based enhancement pipeline.
-- **Web interface:** A browser-based interface for submitting audio and comparing input and enhanced output.
-- **Microphone recording:** A utility to record microphone audio and save the original and processed recordings.
-- **Live audio processing:** A script for experimenting with microphone-stream enhancement and virtual audio routing.
-- **Batch processing:** A command-line utility for processing audio files or folders.
+## 01 · Mission
 
-Feature availability and performance depend on the local environment, audio devices, model files, and configuration.
+In high-noise communication environments, background sound can make spoken messages difficult to understand. **EchoShield AI** explores speech enhancement techniques that help reduce unwanted noise and improve speech clarity.
 
-## Technical overview
+This repository contains a Python-based audio-enhancement implementation, supported by a browser interface and command-line utilities for experimenting with recorded and microphone audio.
 
-The current implementation is based on DeepFilterNet-style neural speech enhancement. It processes audio using a learned filtering model rather than a verified LMS/NLMS adaptive-filter pipeline.
+> **Implementation transparency**
+> The code currently in this repository uses a **DeepFilterNet-based neural speech-enhancement pipeline**. It is not currently documented as an implemented LMS/NLMS adaptive-filter system. The README describes the code available in this repository rather than presenting planned concepts as completed features.
 
-The broader project concept explores adaptive noise reduction for communication scenarios. Any additional components—such as LMS/NLMS filtering, STFT-based analysis, acoustic-state estimation, adaptive fusion, or defence-specific integration—should be documented here only after they are implemented and tested in this repository.
+## 02 · Project identity
 
-## Repository structure
+| | |
+|---|---|
+| **Project title** | AI/ML-Enabled Adaptive Noise Cancellation for Defence Communication |
+| **Project name** | EchoShield AI |
+| **Hackathon** | India–Japan Hackathon 2026 — Finalist |
+| **Team** | Team Echo Shield |
+| **Reference** | SIH26052 — use where it matches the official problem-statement record |
+
+## 03 · System at a glance
+
+The current repository workflow can be viewed at a high level as:
+
+```mermaid
+flowchart LR
+    A["🎙️ Noisy audio input"] --> B["Audio input / recording"]
+    B --> C["DeepFilterNet-based enhancement"]
+    C --> D["Enhanced speech output"]
+    D --> E["Listen, compare & evaluate"]
+
+    style A fill:#102A43,stroke:#38BDF8,color:#FFFFFF
+    style B fill:#163A50,stroke:#38BDF8,color:#FFFFFF
+    style C fill:#0F766E,stroke:#5EEAD4,color:#FFFFFF
+    style D fill:#163A50,stroke:#38BDF8,color:#FFFFFF
+    style E fill:#102A43,stroke:#38BDF8,color:#FFFFFF
+```
+
+*This is a conceptual view of the current audio-enhancement workflow, not a low-level architecture or a claim that every stage is implemented as a separate module.*
+
+## 04 · Capabilities in this repository
+
+| Capability | What it is used for |
+|---|---|
+| **Audio enhancement** | Run the included DeepFilterNet-based speech-enhancement pipeline. |
+| **Browser interface** | Submit audio and compare the input with the enhanced output. |
+| **Microphone recording** | Record microphone audio and save original and processed recordings. |
+| **Live audio experimentation** | Experiment with microphone-stream enhancement and virtual audio routing. |
+| **Batch processing** | Process audio files or folders using command-line utilities. |
+
+Feature availability depends on your operating system, audio devices, model assets and local configuration.
+
+## 05 · Technology
+
+- **Language:** Python
+- **Speech enhancement:** DeepFilterNet-based neural enhancement
+- **Interface:** Browser-based application
+- **Workflow:** Microphone input, audio-file processing and output comparison
+
+The broader project theme is adaptive noise reduction for communication scenarios. Concepts such as LMS/NLMS filtering, STFT-based analysis, acoustic-state estimation and adaptive fusion should be added to the implementation description only when they are present in the code and have been tested.
+
+## 06 · Repository map
 
 ```text
 EchoShield-AI/
@@ -47,28 +92,26 @@ EchoShield-AI/
 └── README.md
 ```
 
-The repository may contain additional supporting folders and build files; consult the source tree for the current complete layout.
+Refer to the repository's current source tree for the complete list of files and supporting folders.
 
-## Getting started
+## 07 · Run locally
 
-### 1. Clone the repository
+### 1. Clone
 
 ```bash
 git clone https://github.com/tandlesanjana/EchoShield-AI.git
 cd EchoShield-AI
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create a virtual environment
 
-**Windows (PowerShell):**
-
+**Windows · PowerShell**
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-**Linux / macOS:**
-
+**Linux · macOS**
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -80,75 +123,73 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Some features may require additional system audio dependencies or compatible audio devices. Check the relevant script and dependency documentation for platform-specific requirements.
+Some features may require additional system audio dependencies or compatible audio devices.
 
-## Running the application
+### 4. Launch
 
-### Browser interface
-
+**Browser interface**
 ```bash
 python web_app.py
 ```
 
-If the application reports a local URL, open that address in your browser.
+If the application prints a local URL, open it in your browser.
 
-### Record and enhance microphone audio
-
-```bash
-python record_and_enhance.py
-```
-
-See the script's help output for supported recording options:
-
+**Record and enhance microphone audio**
 ```bash
 python record_and_enhance.py --help
 ```
 
-### Live microphone enhancement
-
+**Experiment with live microphone enhancement**
 ```bash
 python live_deepfilter.py --help
 ```
 
-Live routing depends on the audio devices and virtual audio drivers installed on your computer.
-
-### Process an audio file
-
+**Process audio files or folders**
 ```bash
 python run_deepfilter.py --help
 ```
 
-Use the command-line options shown by the script for input files, folders, and output locations.
+Use each script's help output to check the available options for your environment.
 
-## Evaluation
+## 08 · Evaluation approach
 
-Speech-enhancement quality should be evaluated using reproducible test recordings and clearly stated test conditions. Relevant measures for this project may include:
+Speech enhancement should be assessed with repeatable audio samples and documented test conditions. Relevant evaluation measures include:
 
-- **SNR:** signal-to-noise ratio.
-- **SI-SNR:** scale-invariant signal-to-noise ratio.
-- **STOI:** short-time objective intelligibility.
-- **PESQ:** perceptual evaluation of speech quality, where applicable and used in accordance with its licensing and usage requirements.
+| Metric | What it helps assess |
+|---|---|
+| **SNR** | Signal strength relative to background noise |
+| **SI-SNR** | Scale-invariant reconstruction quality |
+| **STOI** | Estimated speech intelligibility |
+| **PESQ** | Perceptual speech quality, where applicable and used under its licensing requirements |
 
-No latency, CPU-utilization, or quality-improvement figures are claimed here. Add numerical results only after running documented tests and recording the hardware, sample rate, test data, baseline, and measurement procedure.
+No performance, latency or CPU-utilization figures are claimed in this README. Add results only after running reproducible tests and documenting the hardware, sample rate, dataset, baseline and measurement procedure.
 
-## Team and contributions
+## 09 · Team Echo Shield
 
-**Team Echo Shield** — India–Japan Hackathon 2026 finalist.
+**India–Japan Hackathon 2026 · Finalist**
 
-Add each team member's name and their actual contribution here. Do not attribute the entire codebase or upstream model implementation to an individual unless that accurately reflects the work.
+This project was developed as a team effort. Add the team roster and each member's verified contribution here so that the work is credited accurately.
 
-## Acknowledgements and third-party components
+## 10 · Acknowledgements
 
-This repository includes a DeepFilterNet-based speech-enhancement codebase. DeepFilterNet and its contributors should be credited for the upstream work. Review the applicable upstream notices and retain all required copyright and license notices when using or modifying those components.
+This repository includes a DeepFilterNet-based speech-enhancement codebase. Credit the DeepFilterNet project and its contributors for the upstream work, and retain the copyright and license notices required by the applicable components.
 
-This repository includes MIT and Apache 2.0 license files. Refer to those files and the notices accompanying individual third-party components for the applicable terms; do not assume one license automatically covers every asset or dependency.
+Review the repository's MIT and Apache 2.0 license files, along with third-party notices, for the terms that apply to each component.
 
-## Limitations
+## 11 · Scope & limitations
 
-- This is a prototype for research and demonstration, not a certified defence communications product.
-- Real-time performance and audio quality have not been independently benchmarked in this README.
-- The current code should not be represented as implementing algorithms or integrations that are not present and tested in the repository.
+- EchoShield AI is a prototype for experimentation and demonstration.
+- It is not a certified defence or operational communications product.
+- Real-time performance and enhancement quality have not been independently benchmarked in this README.
+- Only algorithms and integrations present in the tested source code should be described as implemented.
 
-## License
+---
 
-See the repository's `LICENSE-MIT`, `LICENSE-APACHE`, and `LICENSE` files, along with third-party notices, for licensing details.
+<div align="center">
+
+**ECHOSHIELD AI**  
+*Clearer speech. Stronger communication.*
+
+<sub>Built by Team Echo Shield · India–Japan Hackathon 2026 Finalist</sub>
+
+</div>
