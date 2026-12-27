@@ -2,15 +2,19 @@
 
 <div align="center">
 
-# ◈ EchoShield AI
+# 🛡️ EchoShield AI
 
-### AI-Based Acoustic Threat Detection and Classification System for Defence Personnel
+`🎙️ AUDIO INPUT` ━━━ `〰️ SIGNAL ANALYSIS` ━━━ `⚙️ ADAPTIVE FILTERING` ━━━ `🔊 CLEARER SPEECH`
+
+### AI/ML-Enabled Adaptive Noise Cancellation System for Defence Communication
 
 **An AI/ML-enabled adaptive noise-cancellation framework for clearer defence communication.**
 
 ![Hackathon](https://img.shields.io/badge/India%E2%80%93Japan%20Hackathon-2026%20Finalist-0F766E?style=for-the-badge)
 ![Domain](https://img.shields.io/badge/AI%20%2F%20ML-Audio%20Signal%20Processing-2563EB?style=for-the-badge)
 ![Application](https://img.shields.io/badge/Application-Defence%20Communication-B45309?style=for-the-badge)
+![Signal Processing](https://img.shields.io/badge/Focus-Audio%20%7C%20DSP%20%7C%20AI-0EA5E9?style=for-the-badge)
+![Prototype](https://img.shields.io/badge/Implementation-Partial%20Prototype-F59E0B?style=for-the-badge)
 
 *Team Echo Shield · MLR Institute of Technology and Management*
 
@@ -18,9 +22,9 @@
 
 ---
 
-## 01 · Project overview
+## 01 · 🛡️ Project overview
 
-Defence personnel often communicate in acoustic environments affected by engines, rotor noise, vehicle vibrations, wind, alarms, sirens, impulsive events and mixed interference. These conditions can change rapidly with location and operating state, making a single fixed noise-suppression technique insufficient.
+Defence communication can be affected by engine rumble, 🚁 helicopter rotor noise, vehicle vibrations, wind, alarms, sirens, impulsive sounds and mixed interference. These changing acoustic conditions can make speech difficult to understand. These conditions can change rapidly with location and operating state, making a single fixed noise-suppression technique insufficient.
 
 **EchoShield AI** proposes an acoustic-state-aware hybrid system that combines acoustic-state estimation, impulse protection, AI-based speech enhancement and reference-based adaptive digital signal processing (DSP). Its goal is to characterize changing acoustic conditions and dynamically combine complementary enhancement paths to improve speech intelligibility.
 
@@ -28,12 +32,12 @@ A primary microphone captures speech and environmental noise. An optional refere
 
 The design targets streaming execution on an embedded edge platform such as NVIDIA Jetson Orin or an equivalent device. Performance is to be established through controlled experiments; this README does not claim unmeasured numerical improvements.
 
-## 02 · Project details
+## 02 · 📌 Project details
 
 | | |
 |---|---|
 | **Project** | EchoShield AI |
-| **Project title** | AI-Based Acoustic Threat Detection and Classification System for Defence Personnel |
+| **Project title** | AI/ML-Enabled Adaptive Noise Cancellation System for Defence Communication |
 | **Technical focus** | AI/ML-Enabled Adaptive Noise Cancellation for Defence Communication |
 | **Hackathon** | India–Japan Hackathon 2026 |
 | **Achievement** | Finalist |
@@ -41,7 +45,7 @@ The design targets streaming execution on an embedded edge platform such as NVID
 | **Institution** | MLR Institute of Technology and Management (MLRITM), Hyderabad |
 | **Problem statement ID** | SIH26052 |
 
-## 03 · Problem statement
+## 03 · 🎧 The challenge
 
 Defence communication systems must extract intelligible speech from signals affected by stationary, non-stationary, impulsive and mixed interference. Existing approaches face different limitations:
 
@@ -53,7 +57,7 @@ Defence communication systems must extract intelligible speech from signals affe
 
 EchoShield AI addresses this challenge through an integrated architecture that estimates the current acoustic state, protects against impulsive events, processes audio through complementary AI and adaptive-DSP paths, and dynamically fuses their outputs.
 
-## 04 · Objectives and scope
+## 04 · 🎯 Objectives and scope
 
 ### Objectives
 
@@ -78,7 +82,7 @@ The proposed scope includes audio preprocessing, time-frequency feature extracti
 - Latency and embedded-resource suitability must be established through measurement on the target device.
 - Numerical performance improvements must not be claimed until controlled testing of the integrated system is complete.
 
-## 05 · System at a glance
+## 05 · 🧭 System at a glance
 
 The diagram summarizes the **proposed SIH system architecture** and the flow from acoustic input to enhanced communication output.
 
@@ -129,7 +133,7 @@ flowchart TD
 
 *This is the proposed project-level architecture from the synopsis. It is not a claim that every block is already implemented in the current repository.*
 
-## 06 · Proposed methodology
+## 06 · ⚙️ Proposed methodology
 
 ### 1. Multi-channel audio acquisition
 
@@ -170,7 +174,7 @@ The weights should be bounded and smoothed over time to avoid abrupt switching. 
 
 The fused representation is converted back to time-domain audio using inverse STFT, sub-band synthesis or an equivalent reconstruction method. The enhanced signal is intended for a headset, radio, speaker, vehicle intercom or other communication interface.
 
-## 07 · Algorithms and technical concepts
+## 07 · 🧠 Algorithms and technical concepts
 
 | Module | Technique / model | Role |
 |---|---|---|
@@ -186,7 +190,7 @@ The fused representation is converted back to time-domain audio using inverse ST
 
 The adaptive-DSP path receives a primary signal containing desired speech plus noise and a reference signal containing noise correlated with the interference. The adaptive filter estimates the correlated component, which is subtracted from the primary signal. LMS updates filter coefficients using the error and reference input; NLMS normalizes the update using reference-signal energy. Filter length, step size, stability and convergence must be tuned experimentally.
 
-## 08 · Functional architecture and requirements
+## 08 · 🧩 Functional architecture and requirements
 
 The design is divided into modules with explicit interfaces:
 
@@ -229,7 +233,7 @@ The design is divided into modules with explicit interfaces:
 - **Reproducibility:** record dataset, model version, sample rate and processing parameters.
 - **Resource efficiency:** measure processor/GPU utilization, memory and power on target hardware.
 
-## 09 · Technology stack
+## 09 · 💻 Technology stack
 
 The following technologies are identified in the project design. Their integration and deployment status should be verified against the current source code.
 
@@ -243,7 +247,7 @@ The following technologies are identified in the project design. Their integrati
 | Embedded target | NVIDIA Jetson Orin or equivalent edge platform |
 | Optimization options | FP16 / INT8 inference, quantization, pruning, operator fusion |
 
-## 10 · Dataset description
+## 10 · 📂 Dataset description
 
 The planned data workflow uses clean speech combined with environmental-noise recordings to create noisy-clean training and evaluation pairs.
 
@@ -255,7 +259,7 @@ The planned data workflow uses clean speech combined with environmental-noise re
 
 Separate validation and test material should be maintained where possible to assess performance across different acoustic conditions. No final dataset size or train/validation/test split is claimed at this stage.
 
-## 11 · Experimental setup and evaluation
+## 11 · 📊 Experimental setup and evaluation
 
 ### Planned hardware and setup
 
@@ -377,15 +381,39 @@ The reviewed work provides foundations for adaptive cancellation, hybrid DSP/dee
 
 The contribution is an integrated architecture and a planned validation method—not the invention of LMS, NLMS or deep speech enhancement individually, and not a claim that the proposed combination has already outperformed existing methods. Its value must be assessed through baseline comparisons and ablation experiments.
 
-## 16 · Current repository implementation
+## 16 · 🚧 Current implementation status
 
-The current GitHub repository includes a Python-based speech-enhancement codebase using a **DeepFilterNet-based pipeline**, along with audio-processing utilities and a browser interface.
+EchoShield is currently a **partially implemented prototype**. The repository contains custom modules for several core ideas in the proposed architecture, but these modules are not yet fully connected to the normal recording and inference application flow. The full multi-microphone, real-time defence communication system should therefore not be described as complete.
 
-The project synopsis describes the broader proposed EchoShield architecture, including acoustic-state classification, impulse protection, a reference-based LMS/NLMS path, system-state estimation, dynamic fusion and embedded deployment. These should be treated as proposed or planned components unless their implementation is present and tested in this repository.
+### What is present in the code
 
-The repository's current DeepFilterNet-based implementation is not, by itself, evidence that the full multi-microphone adaptive-ANC architecture is complete. DeepFilterNet and its contributors should be credited for upstream code where applicable. Keep implementation documentation aligned with the actual code and test results as the prototype develops.
+| Component | Repository evidence | Status |
+|---|---|---|
+| DeepFilterNet-based speech enhancement | Existing DeepFilterNet model and audio-enhancement pipeline | 🟢 Present |
+| Acoustic noise classification | `noise_classifier.py` — three output classes: stationary, non-stationary and impulsive | 🟢 Module implemented |
+| Impulse protection | `InstantaneousImpulseLimiter` used by the custom model | 🟢 Module integrated in custom model |
+| Adaptive filtering | `adaptive_dsp.py` — sub-band NLMS implementation | 🟢 Module implemented |
+| AI + DSP fusion | `AdaptiveFusionController` in `deepfilternet_defense.py` | 🟡 Prototype implementation |
+| Optional reference-channel input | Custom model accepts `ref_spec`; a real second-microphone capture path is not verified in the app | 🟡 Partial |
+| Complete custom-model inference flow | Standard app entry points still use the regular `df.enhance.init_df()` loading path; custom `DefenseDfNet` integration is not verified | 🟡 In progress |
+| Jetson / embedded deployment | No verified target-device deployment results in this repository review | ⚪ Planned / unverified |
+| Full-system benchmark results | No verified completed end-to-end SNR, SI-SDR, STOI, PESQ or latency results | ⚪ Pending validation |
 
-## 17 · Conclusion and future enhancements
+### Important implementation notes
+
+- The custom defence modules exist in the source code, but their presence alone does not mean the complete system is running in the user-facing application.
+- When no physical reference spectrum is supplied, the current custom model creates an internal estimated reference from the noisy input and DeepFilterNet output. This is not equivalent to capturing a synchronized second microphone.
+- The current fusion controller's AI and DSP coefficients do not always sum to one. The fusion rule needs correction and testing before its output can be described as normalized reliability-aware fusion.
+- Jetson Orin support, radio/headset integration, real-time performance and numerical enhancement gains remain targets for future integration and experimental validation.
+
+### Development status at a glance
+
+`🟢 Implemented modules` → `🟡 Integration and verification` → `⚪ Hardware deployment and evaluation`
+
+The architecture diagram earlier in this README represents the **intended project design**. The table above describes the current code status. This distinction is intentional so that the documentation stays technically honest and easy to explain during a project review or interview.
+
+
+## 17 · 🔭 Conclusion and future enhancements
 
 EchoShield AI proposes a hybrid, acoustic-state-aware approach to speech enhancement for defence communication. By coordinating acoustic analysis, impulse protection, AI-based enhancement and reference-based adaptive DSP, the system aims to respond more intelligently to changing noise conditions than a single fixed processing method.
 
@@ -404,7 +432,7 @@ The state-driven fusion controller is the central integration concept: it uses i
 9. **Model adaptation:** evaluate adaptation to vehicle, aircraft, wind and other operational noise conditions.
 10. **Power-efficient processing:** optimize the pipeline for low latency and resource-constrained edge devices.
 
-## 18 · Abbreviations
+## 18 · 📖 Abbreviations
 
 | Abbreviation | Meaning |
 |---|---|
@@ -423,7 +451,7 @@ The state-driven fusion controller is the central integration concept: it uses i
 | STOI | Short-Time Objective Intelligibility |
 | STFT | Short-Time Fourier Transform |
 
-## 19 · References
+## 19 · 📚 References
 
 1. Widrow, B. et al. (1975). *Adaptive Noise Cancelling: Principles and Applications.* Proceedings of the IEEE, 63(12), 1692–1716.
 2. Valin, J. (2018). *A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement.* IEEE MMSP 2018.
