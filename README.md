@@ -71,10 +71,10 @@ The following workflow shows how the main components are intended to work togeth
 ```mermaid
 %%{init: {"flowchart": {"htmlLabels": true, "nodeSpacing": 65, "rankSpacing": 85, "padding": 42, "curve": "basis"}, "themeVariables": {"fontSize": "14px"}}}%%
 flowchart TD
-    A["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>AUDIO<br/>INPUT</span></strong><br/>Primary microphone<br/>Speech + noise"] --> B["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>PREPROCESSING</span></strong><br/>Audio framing<br/>Time-frequency<br/>analysis"]
+    A["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>AUDIO<br/>INPUT</span></strong><br/>Primary<br/>microphone<br/>Speech +<br/>noise"] --> B["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>PREPROCESSING</span></strong><br/>Audio framing<br/>Time-frequency<br/>analysis"]
     R["<strong><span style='font-family:Arial Black,Arial,sans-serif;font-size:12px;color:#36454F;'>OPTIONAL<br/>REFERENCE<br/>INPUT</span></strong><br/>Environmental noise"] --> D
     B --> C["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>ACOUSTIC<br/>ANALYSIS</span></strong><br/>Noise classification<br/>Transient detection"]
-    C --> E["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>AI<br/>ENHANCEMENT</span></strong><br/>DeepFilterNet<br/>Speech enhancement"]
+    C --> E["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>AI<br/>ENHANCEMENT</span></strong><br/>DeepFilterNet<br/>Speech<br/>enhancement"]
     C --> D["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>ADAPTIVE<br/>DSP</span></strong><br/>Sub-band NLMS<br/>Suitable reference"]
     E --> F["<strong><span style='font-family:Arial Black,Arial,sans-serif;color:#36454F;'>FUSION<br/>STAGE</span></strong><br/>Combine enhancement<br/>outputs"]
     D --> F
