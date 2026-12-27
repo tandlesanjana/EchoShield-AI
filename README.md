@@ -47,10 +47,11 @@ Noise classification and impulse protection are additional parts of the design. 
 The system is designed to take noisy communication audio, analyse the acoustic environment, apply suitable enhancement methods and produce clearer speech.
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": true, "nodeSpacing": 55, "rankSpacing": 75, "padding": 22}}}%%
 flowchart LR
-    A["INPUT<br/>Primary microphone<br/>Speech + environmental noise"] --> B["PROCESSING<br/>Preprocessing + acoustic analysis<br/>AI enhancement + adaptive DSP"]
-    R["Optional reference microphone<br/>Correlated environmental noise"] -.-> B
-    B --> C["OUTPUT<br/>Reconstructed enhanced speech"]
+    A["INPUT<br/>Primary microphone<br/>Speech +<br/>environmental noise"] --> B["PROCESSING<br/>Preprocessing +<br/>acoustic analysis<br/>AI enhancement +<br/>adaptive DSP"]
+    R["Optional reference<br/>microphone<br/>Correlated noise"] -.-> B
+    B --> C["OUTPUT<br/>Reconstructed<br/>enhanced speech"]
     style A fill:#dceef2,stroke:#287184,color:#102a33
     style B fill:#e8e4f4,stroke:#65558a,color:#241d35
     style C fill:#e2f0e5,stroke:#39734b,color:#173321
@@ -68,17 +69,18 @@ flowchart LR
 The following workflow shows how the main components are intended to work together. It expands the processing stage above and makes the role of each module clearer.
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": true, "nodeSpacing": 55, "rankSpacing": 70, "padding": 22}}}%%
 flowchart TD
-    A["Audio input<br/>Primary microphone: speech + noise"] --> B["Preprocessing<br/>Audio framing and time-frequency analysis"]
-    R["Optional reference input<br/>Environmental noise"] --> D
-    B --> C["Acoustic analysis<br/>Noise classification + transient detection"]
-    C --> E["AI enhancement path<br/>DeepFilterNet-based speech enhancement"]
-    C --> D["Adaptive DSP path<br/>Sub-band NLMS using a suitable reference"]
-    E --> F["Fusion stage<br/>Combine enhancement paths"]
+    A["AUDIO INPUT<br/>Primary microphone<br/>Speech + noise"] --> B["PREPROCESSING<br/>Audio framing +<br/>time-frequency analysis"]
+    R["OPTIONAL REFERENCE INPUT<br/>Environmental noise"] --> D
+    B --> C["ACOUSTIC ANALYSIS<br/>Noise classification +<br/>transient detection"]
+    C --> E["AI ENHANCEMENT PATH<br/>DeepFilterNet-based<br/>speech enhancement"]
+    C --> D["ADAPTIVE DSP PATH<br/>Sub-band NLMS with<br/>a suitable reference"]
+    E --> F["FUSION STAGE<br/>Combine enhancement<br/>paths"]
     D --> F
-    F --> G["Audio reconstruction"]
-    G --> H["Enhanced speech output"]
-    I["Impulse protection<br/>Handles sudden high-energy peaks"] -.-> E
+    F --> G["AUDIO<br/>RECONSTRUCTION"]
+    G --> H["ENHANCED SPEECH<br/>OUTPUT"]
+    I["IMPULSE PROTECTION<br/>Handles sudden<br/>high-energy peaks"] -.-> E
     style A fill:#dceef2,stroke:#287184,color:#102a33
     style B fill:#edf1f5,stroke:#64748b,color:#1e293b
     style C fill:#f4eee0,stroke:#94753b,color:#382d16
@@ -87,6 +89,7 @@ flowchart TD
     style F fill:#f4e5eb,stroke:#9b5871,color:#3d1f2c
     style G fill:#edf1f5,stroke:#64748b,color:#1e293b
     style H fill:#e2f0e5,stroke:#39734b,color:#173321
+    style I fill:#f4eee0,stroke:#94753b,color:#382d16
 ```
 
 **How to read the workflow:**
