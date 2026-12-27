@@ -377,17 +377,7 @@ The reviewed work provides foundations for adaptive cancellation, hybrid DSP/dee
 
 The contribution is an integrated architecture and a planned validation method—not the invention of LMS, NLMS or deep speech enhancement individually, and not a claim that the proposed combination has already outperformed existing methods. Its value must be assessed through baseline comparisons and ablation experiments.
 
-## 16 · Work plan
-
-| Phase | Activity | Duration |
-|---|---|---:|
-| 1 | Literature survey | 2 weeks |
-| 2 | Data collection | 2 weeks |
-| 3 | Model development | 4 weeks |
-| 4 | Testing and evaluation | 3 weeks |
-| 5 | Documentation | 2 weeks |
-
-## 17 · Current repository implementation
+## 16 · Current repository implementation
 
 The current GitHub repository includes a Python-based speech-enhancement codebase using a **DeepFilterNet-based pipeline**, along with audio-processing utilities and a browser interface.
 
@@ -395,7 +385,7 @@ The project synopsis describes the broader proposed EchoShield architecture, inc
 
 The repository's current DeepFilterNet-based implementation is not, by itself, evidence that the full multi-microphone adaptive-ANC architecture is complete. DeepFilterNet and its contributors should be credited for upstream code where applicable. Keep implementation documentation aligned with the actual code and test results as the prototype develops.
 
-## 18 · Conclusion and future enhancements
+## 17 · Conclusion and future enhancements
 
 EchoShield AI proposes a hybrid, acoustic-state-aware approach to speech enhancement for defence communication. By coordinating acoustic analysis, impulse protection, AI-based enhancement and reference-based adaptive DSP, the system aims to respond more intelligently to changing noise conditions than a single fixed processing method.
 
@@ -414,7 +404,7 @@ The state-driven fusion controller is the central integration concept: it uses i
 9. **Model adaptation:** evaluate adaptation to vehicle, aircraft, wind and other operational noise conditions.
 10. **Power-efficient processing:** optimize the pipeline for low latency and resource-constrained edge devices.
 
-## 19 · Abbreviations
+## 18 · Abbreviations
 
 | Abbreviation | Meaning |
 |---|---|
@@ -433,7 +423,7 @@ The state-driven fusion controller is the central integration concept: it uses i
 | STOI | Short-Time Objective Intelligibility |
 | STFT | Short-Time Fourier Transform |
 
-## 20 · References
+## 19 · References
 
 1. Widrow, B. et al. (1975). *Adaptive Noise Cancelling: Principles and Applications.* Proceedings of the IEEE, 63(12), 1692–1716.
 2. Valin, J. (2018). *A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement.* IEEE MMSP 2018.
