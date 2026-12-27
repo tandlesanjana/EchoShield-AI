@@ -18,96 +18,94 @@
 
 ## 🎧 About the project
 
-EchoShield AI is a **team SIH project** focused on improving speech clarity in noisy defence communication environments. Sounds such as engine noise, helicopter rotors, wind and sudden loud impacts can make speech difficult to hear.
+EchoShield AI is a **team project developed for the Smart India Hackathon problem statement SIH26052**. It explores adaptive speech enhancement for defence communication, where clear voice transmission can be affected by changing and overlapping environmental sounds.
 
-The repository contains a partially implemented speech-enhancement prototype with DeepFilterNet-based enhancement and additional modules for noise classification, impulse limiting, adaptive filtering and AI/DSP fusion.
+In field environments, communication audio may contain **engine and vehicle noise, helicopter or rotor noise, wind, alarms, sudden impulsive sounds and mixed background noise**. These sounds can mask important speech. A single fixed noise-reduction method may not perform consistently when the acoustic environment changes.
 
-## ⚙️ What is present in the code?
+The project explores a hybrid approach that brings together **AI-based speech enhancement, noise-condition analysis and adaptive digital signal processing (DSP)**. The goal is to improve speech intelligibility while adapting the processing approach to different noise conditions.
 
-| Component | What it does | Current status |
+The current repository contains a **partially implemented prototype** of this approach. The sections below distinguish the intended system design from modules currently present in the code.
+
+## 🎯 Proposed approach
+
+The proposed system is designed around two possible audio inputs:
+
+- **Primary microphone:** captures the speaker's voice along with surrounding noise.
+- **Optional reference microphone:** captures environmental noise that may help an adaptive filter estimate and reduce unwanted sound.
+
+The primary audio is prepared for processing, including time-frequency analysis. The system can then use information about the acoustic environment to guide different noise-reduction methods.
+
+The approach combines two complementary paths:
+
+1. **AI-based speech enhancement:** DeepFilterNet is used as the speech-enhancement foundation to estimate a cleaner speech signal from noisy audio.
+2. **Adaptive DSP:** an NLMS-based adaptive filter is intended to estimate noise using a suitable reference signal and reduce its contribution from the primary audio.
+
+Noise classification and impulse protection are additional parts of the design. A fusion stage is intended to combine the outputs according to the current acoustic condition, followed by audio reconstruction.
+
+## 🔄 Intended processing flow
+
+```text
+Primary microphone ──> Audio preprocessing ──> Noise analysis
+                                                   │
+                         ┌─────────────────────────┤
+                         │                         │
+                  AI speech enhancement      Adaptive DSP (NLMS)
+                         │                  (when reference is available)
+                         └────────────┬────────────┘
+                                      │
+                              Adaptive fusion
+                                      │
+                              Audio reconstruction
+                                      │
+                              Enhanced speech output
+
+Optional reference microphone ──> Reference signal for adaptive DSP
+```
+
+This diagram represents the **intended architecture**. It is not a claim that every stage is already connected in a working end-to-end application.
+
+## ⚙️ Main technical components
+
+| Component | Purpose | Current implementation |
 |---|---|---|
-| DeepFilterNet enhancement | Provides the existing speech-enhancement pipeline. | 🟢 Present |
-| Noise classifier | Classifies noise as stationary, non-stationary or impulsive. | 🟢 Module implemented |
-| Impulse limiter | Limits sudden high-energy audio peaks in the custom model. | 🟢 Present in custom model |
-| Adaptive DSP | Includes a sub-band NLMS adaptive-filter implementation. | 🟢 Module implemented |
-| AI/DSP fusion | Contains a controller intended to combine AI and DSP outputs. | 🟡 Prototype |
-| Reference-channel processing | The custom model accepts a reference spectrum, but a real second-microphone input path is not verified. | 🟡 Partial |
+| DeepFilterNet enhancement | AI-based enhancement to reduce background noise while retaining speech. | Existing enhancement pipeline present. |
+| Noise classification | Groups noise into stationary, non-stationary and impulsive categories to describe changing acoustic conditions. | Three-class module implemented in `noise_classifier.py`. |
+| Impulse protection | Handles sudden, high-energy audio peaks that may require different treatment from continuous background noise. | `InstantaneousImpulseLimiter` present in the custom model. |
+| Adaptive filtering | Uses Normalized Least Mean Squares (NLMS), an adaptive filter that updates its coefficients based on the input signal. | Sub-band NLMS implementation present in `adaptive_dsp.py`. |
+| AI/DSP fusion | Intended to combine AI enhancement and adaptive-filter outputs based on operating conditions. | `AdaptiveFusionController` prototype present; logic requires correction and validation. |
+| Reference-channel processing | Provides a noise reference for adaptive filtering in the proposed two-microphone design. | Custom model accepts a reference spectrum; physical second-microphone capture is not verified. |
 
-## 🧩 How the main ideas fit together
+### Why combine AI enhancement and adaptive filtering?
 
-- **Noise classification:** identifies the broad type of background noise.
-- **Impulse limiting:** reduces sudden, high-energy peaks in the custom model.
-- **AI enhancement:** uses the existing DeepFilterNet-based speech-enhancement code.
-- **Adaptive filtering:** uses sub-band NLMS to estimate noise when a suitable reference signal is available.
-- **Fusion:** the prototype controller is intended to combine the AI and DSP paths.
+AI-based enhancement can learn patterns in speech and noise, while adaptive filtering can respond to noise represented in a suitable reference signal. The project explores combining these strengths rather than relying on only one processing method.
 
-These are repository modules; they should not be interpreted as a fully integrated end-to-end application yet.
+The noise classifier is intended to provide information about the surrounding acoustic condition, while impulse protection addresses sudden peaks. The fusion stage is intended to coordinate the enhancement paths. The effectiveness of this combined approach still needs to be established through integration and testing.
 
 ## 🚧 Current implementation status
 
-EchoShield is a **partial prototype**, not a completed real-time defence communication system.
+EchoShield is a **partial software prototype**, not a completed real-time defence communication product.
 
-- The custom modules are not yet verified as fully connected to the normal recording and inference application flow.
-- The reference spectrum currently supported by the custom model is not the same as capturing audio from a physical second microphone.
-- The fusion logic still needs correction and testing.
-- Jetson/embedded deployment, headset or radio integration, and complete performance testing have not been verified.
-- No final SNR, SI-SDR, STOI, PESQ or latency improvement figures are claimed.
+- The repository includes a DeepFilterNet-based enhancement pipeline and separate modules for noise classification, impulse limiting and sub-band NLMS adaptive filtering.
+- A custom model and an AI/DSP fusion controller are present, but the custom modules are not verified as fully connected to the standard recording and inference application flow.
+- The custom model can accept a reference spectrum. When a physical reference is not supplied, the current code can estimate one internally; this is not equivalent to capturing a synchronized second microphone.
+- The fusion logic requires correction and validation before its outputs can be treated as a reliable combined result.
+- Deployment on Jetson or other edge hardware, integration with defence headsets or radio equipment, and complete real-time testing have not been verified.
 
-## 💬 Technical walkthrough
+## 📊 Evaluation approach
 
-These notes explain the main implementation choices and current limitations.
+The system's effectiveness should be evaluated using noisy and clean speech samples across different noise conditions. Relevant measures include:
 
-<details>
-<summary><strong>1. What does the noise classifier do?</strong></summary>
+- **SNR (Signal-to-Noise Ratio):** compares the level of the desired speech signal with background noise.
+- **SI-SDR (Scale-Invariant Signal-to-Distortion Ratio):** measures the quality of an enhanced signal against a clean reference.
+- **STOI (Short-Time Objective Intelligibility):** estimates speech intelligibility.
+- **PESQ (Perceptual Evaluation of Speech Quality):** estimates perceived speech quality.
+- **Processing latency:** measures the time required to process audio, which is important for real-time communication.
 
-The repository's `noise_classifier.py` module assigns incoming noise to one of three broad categories:
-
-- **Stationary:** background noise that stays relatively consistent over a short period.
-- **Non-stationary:** noise that changes over time.
-- **Impulsive:** short, sudden bursts of high-energy noise.
-
-This classification can help the system understand the current acoustic condition. The current module has three classes; it should not be described as a validated classifier for every real-world defence sound.
-</details>
-
-<details>
-<summary><strong>2. What is sub-band NLMS, and why is it used?</strong></summary>
-
-**NLMS** means Normalized Least Mean Squares. It is an adaptive filtering method: it updates filter coefficients as the input changes and normalizes the update using the reference-signal energy.
-
-In adaptive noise cancellation, a primary signal contains speech plus noise, while a separate reference signal should contain noise correlated with the unwanted sound. The filter estimates that correlated noise so it can be reduced from the primary signal.
-
-**Sub-band** processing divides audio into frequency bands and applies adaptive processing in those bands. The repository contains a sub-band NLMS implementation in `adaptive_dsp.py`. Its effectiveness depends on having a useful, suitably aligned reference signal.
-</details>
-
-<details>
-<summary><strong>3. Is the AI/DSP fusion fully integrated?</strong></summary>
-
-Not yet. The repository contains an `AdaptiveFusionController` prototype in `deepfilternet_defense.py`, intended to combine the AI-enhanced and adaptive-DSP outputs.
-
-The fusion logic still needs correction and validation: its current AI and DSP coefficients do not always add up to one. The custom model is also not verified as part of the standard recording and inference application flow. Therefore, this is a prototype module, not a completed hybrid pipeline.
-</details>
-
-<details>
-<summary><strong>4. Does the system currently use two physical microphones?</strong></summary>
-
-A physical two-microphone setup is part of the proposed design, but a working second-microphone capture path is not verified in the application. The custom model can accept a reference spectrum; when a physical reference is not supplied, it can create an estimated reference internally. That estimate is not the same as recording a second microphone.
-</details>
-
-<details>
-<summary><strong>5. How has the system's performance been measured?</strong></summary>
-
-The repository review did not identify completed end-to-end benchmark results for SNR improvement, SI-SDR, STOI, PESQ or real-time latency. These are planned evaluation measures, not achieved results. They should be reported only after testing the integrated system on defined audio samples and hardware.
-</details>
-
-<details>
-<summary><strong>6. What was the team's contribution?</strong></summary>
-
-EchoShield was developed as a team project by **Team Echo Shield** for the India–Japan Hackathon 2026. The repository records the shared project implementation and prototype modules; it does not currently provide a verified, member-by-member breakdown of code ownership. Individual contributions should be described separately and accurately by each team member.
-</details>
+These are proposed evaluation measures. **No final end-to-end benchmark values or verified real-time latency results are currently claimed.**
 
 ## 🛠️ Technology
 
-**Python · DeepFilterNet · PyTorch · Digital Signal Processing (DSP) · Adaptive Filtering**
+**Python · DeepFilterNet · PyTorch · Digital Signal Processing (DSP) · Adaptive Filtering · NLMS**
 
 ## 🏁 Project recognition
 
