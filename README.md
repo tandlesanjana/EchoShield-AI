@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=rect&height=165&color=0:101820,50:1D3A43,100:2C6670&text=EchoShield%20AI&fontColor=F4F1EA&fontSize=46&fontAlignY=48&desc=Adaptive%20Audio%20Enhancement%20%7C%20SIH26052&descAlignY=76&descSize=15" width="100%" alt="EchoShield AI — adaptive audio enhancement" />
+<img src="https://capsule-render.vercel.app/api?type=waving&height=210&color=0:0B132B,35:123C55,70:1D7180,100:55C1B3&text=EchoShield%20AI&fontColor=F7FBFC&fontSize=52&fontAlignY=42&desc=ADAPTIVE%20AUDIO%20ENHANCEMENT%20%7C%20SIH26052&descAlignY=65&descSize=14&animation=fadeIn" width="100%" alt="EchoShield AI — adaptive audio enhancement" />
 
 ### 🛡️ AI/ML-Enabled Adaptive Noise Cancellation System for Defence Communication
 
