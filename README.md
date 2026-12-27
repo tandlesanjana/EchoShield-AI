@@ -49,9 +49,9 @@ The system is designed to take noisy communication audio, analyse the acoustic e
 ```mermaid
 %%{init: {"flowchart": {"htmlLabels": true, "nodeSpacing": 70, "rankSpacing": 95, "padding": 30, "curve": "basis"}, "themeVariables": {"fontSize": "14px"}}}%%
 flowchart LR
-    A["<strong>INPUT</strong><br/>Primary<br/>microphone<br/>Speech +<br/>environmental<br/>noise"] --> B["<strong>PROCESSING</strong><br/>Preprocessing<br/>Acoustic analysis<br/>AI enhancement<br/>Adaptive DSP"]
-    R["<strong>OPTIONAL</strong><br/>Reference mic<br/>Correlated<br/>noise"] -.-> B
-    B --> C["<strong>OUTPUT</strong><br/>Reconstructed<br/>enhanced<br/>speech"]
+    A["<strong><span style='font-family:Trebuchet MS,Arial,sans-serif;color:#36454F;'>INPUT</span></strong><br/>Primary<br/>microphone<br/>Speech +<br/>environmental<br/>noise"] --> B["<strong><span style='font-family:Trebuchet MS,Arial,sans-serif;color:#36454F;'>PROCESSING</span></strong><br/>Preprocessing<br/>Acoustic analysis<br/>AI enhancement<br/>Adaptive DSP"]
+    R["<strong><span style='font-family:Trebuchet MS,Arial,sans-serif;color:#36454F;'>OPTIONAL</span></strong><br/>Reference mic<br/>Correlated<br/>noise"] -.-> B
+    B --> C["<strong><span style='font-family:Trebuchet MS,Arial,sans-serif;color:#36454F;'>OUTPUT</span></strong><br/>Reconstructed<br/>enhanced<br/>speech"]
     style A fill:#dceef2,stroke:#287184,color:#36454F
     style B fill:#e8e4f4,stroke:#65558a,color:#36454F
     style C fill:#e2f0e5,stroke:#39734b,color:#36454F
@@ -71,16 +71,16 @@ The following workflow shows how the main components are intended to work togeth
 ```mermaid
 %%{init: {"flowchart": {"htmlLabels": true, "nodeSpacing": 65, "rankSpacing": 85, "padding": 42, "curve": "basis"}, "themeVariables": {"fontSize": "14px"}}}%%
 flowchart TD
-    A["<strong>AUDIO INPUT</strong><br/>Primary microphone<br/>Speech + noise"] --> B["<strong>PREPROCESSING</strong><br/>Audio framing<br/>Time-frequency<br/>analysis"]
-    R["<strong>OPTIONAL<br/>REFERENCE INPUT</strong><br/>Environmental noise"] --> D
-    B --> C["<strong>ACOUSTIC<br/>ANALYSIS</strong><br/>Noise classification<br/>Transient detection"]
-    C --> E["<strong>AI ENHANCEMENT</strong><br/>DeepFilterNet<br/>Speech enhancement"]
-    C --> D["<strong>ADAPTIVE DSP</strong><br/>Sub-band NLMS<br/>Suitable reference"]
-    E --> F["<strong>FUSION STAGE</strong><br/>Combine enhancement<br/>outputs"]
+    A["<strong><span style='font-family:Trebuchet MS,Arial,sans-serif;color:#36454F;'>AUDIO INPUT</span></strong><br/>Primary microphone<br/>Speech + noise"] --> B["<strong><span style='font-family:Trebuchet MS,Arial,sans-serif;color:#36454F;'>PREPROCESSING</span></strong><br/>Audio framing<br/>Time-frequency<br/>analysis"]
+    R["<strong><span style='font-family:Trebuchet MS,Arial,sans-serif;color:#36454F;'>OPTIONAL<br/>REFERENCE INPUT</span></strong><br/>Environmental noise"] --> D
+    B --> C["<strong><span style='font-family:Trebuchet MS,Arial,sans-serif;color:#36454F;'>ACOUSTIC<br/>ANALYSIS</span></strong><br/>Noise classification<br/>Transient detection"]
+    C --> E["<strong><span style='font-family:Trebuchet MS,Arial,sans-serif;color:#36454F;'>AI ENHANCEMENT</span></strong><br/>DeepFilterNet<br/>Speech enhancement"]
+    C --> D["<strong><span style='font-family:Trebuchet MS,Arial,sans-serif;color:#36454F;'>ADAPTIVE DSP</span></strong><br/>Sub-band NLMS<br/>Suitable reference"]
+    E --> F["<strong><span style='font-family:Trebuchet MS,Arial,sans-serif;color:#36454F;'>FUSION STAGE</span></strong><br/>Combine enhancement<br/>outputs"]
     D --> F
-    F --> G["<strong>AUDIO<br/>RECONSTRUCTION</strong>"]
-    G --> H["<strong>ENHANCED SPEECH<br/>OUTPUT</strong>"]
-    I["<strong>IMPULSE<br/>PROTECTION</strong><br/>Sudden high-energy<br/>peaks"] -.-> E
+    F --> G["<strong><span style='font-family:Trebuchet MS,Arial,sans-serif;color:#36454F;'>AUDIO<br/>RECONSTRUCTION</span></strong>"]
+    G --> H["<strong><span style='font-family:Trebuchet MS,Arial,sans-serif;color:#36454F;'>ENHANCED SPEECH<br/>OUTPUT</span></strong>"]
+    I["<strong><span style='font-family:Trebuchet MS,Arial,sans-serif;color:#36454F;'>IMPULSE<br/>PROTECTION</span></strong><br/>Sudden high-energy<br/>peaks"] -.-> E
     style A fill:#dceef2,stroke:#287184,color:#36454F
     style B fill:#edf1f5,stroke:#64748b,color:#36454F
     style C fill:#f4eee0,stroke:#94753b,color:#36454F
