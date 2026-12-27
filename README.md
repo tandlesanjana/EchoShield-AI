@@ -49,9 +49,9 @@ The system is designed to take noisy communication audio, analyse the acoustic e
 ```mermaid
 %%{init: {"flowchart": {"htmlLabels": true, "nodeSpacing": 70, "rankSpacing": 95, "padding": 30, "curve": "basis"}, "themeVariables": {"fontSize": "14px"}}}%%
 flowchart LR
-    A["INPUT<br/>Primary<br/>microphone<br/>Speech +<br/>environmental<br/>noise"] --> B["PROCESSING<br/>Preprocessing<br/>Acoustic analysis<br/>AI enhancement<br/>Adaptive DSP"]
-    R["OPTIONAL<br/>Reference mic<br/>Correlated<br/>noise"] -.-> B
-    B --> C["OUTPUT<br/>Reconstructed<br/>enhanced<br/>speech"]
+    A["<b>INPUT</b><br/>Primary<br/>microphone<br/>Speech +<br/>environmental<br/>noise"] --> B["<b>PROCESSING</b><br/>Preprocessing<br/>Acoustic analysis<br/>AI enhancement<br/>Adaptive DSP"]
+    R["<b>OPTIONAL</b><br/>Reference mic<br/>Correlated<br/>noise"] -.-> B
+    B --> C["<b>OUTPUT</b><br/>Reconstructed<br/>enhanced<br/>speech"]
     style A fill:#dceef2,stroke:#287184,color:#102a33
     style B fill:#e8e4f4,stroke:#65558a,color:#241d35
     style C fill:#e2f0e5,stroke:#39734b,color:#173321
@@ -71,16 +71,16 @@ The following workflow shows how the main components are intended to work togeth
 ```mermaid
 %%{init: {"flowchart": {"htmlLabels": true, "nodeSpacing": 65, "rankSpacing": 85, "padding": 30, "curve": "basis"}, "themeVariables": {"fontSize": "14px"}}}%%
 flowchart TD
-    A["AUDIO INPUT<br/>Primary microphone<br/>Speech + noise"] --> B["PREPROCESSING<br/>Audio framing<br/>Time-frequency<br/>analysis"]
-    R["OPTIONAL<br/>REFERENCE INPUT<br/>Environmental noise"] --> D
-    B --> C["ACOUSTIC<br/>ANALYSIS<br/>Noise classification<br/>Transient detection"]
-    C --> E["AI ENHANCEMENT<br/>DeepFilterNet<br/>Speech enhancement"]
-    C --> D["ADAPTIVE DSP<br/>Sub-band NLMS<br/>Suitable reference"]
-    E --> F["FUSION STAGE<br/>Combine enhancement<br/>outputs"]
+    A["<b>AUDIO INPUT</b><br/>Primary microphone<br/>Speech + noise"] --> B["<b>PREPROCESSING</b><br/>Audio framing<br/>Time-frequency<br/>analysis"]
+    R["<b>OPTIONAL<br/>REFERENCE INPUT</b><br/>Environmental noise"] --> D
+    B --> C["<b>ACOUSTIC<br/>ANALYSIS</b><br/>Noise classification<br/>Transient detection"]
+    C --> E["<b>AI ENHANCEMENT</b><br/>DeepFilterNet<br/>Speech enhancement"]
+    C --> D["<b>ADAPTIVE DSP</b><br/>Sub-band NLMS<br/>Suitable reference"]
+    E --> F["<b>FUSION STAGE</b><br/>Combine enhancement<br/>outputs"]
     D --> F
-    F --> G["AUDIO<br/>RECONSTRUCTION"]
-    G --> H["ENHANCED SPEECH<br/>OUTPUT"]
-    I["IMPULSE<br/>PROTECTION<br/>Sudden high-energy<br/>peaks"] -.-> E
+    F --> G["<b>AUDIO<br/>RECONSTRUCTION</b>"]
+    G --> H["<b>ENHANCED SPEECH<br/>OUTPUT</b>"]
+    I["<b>IMPULSE<br/>PROTECTION</b><br/>Sudden high-energy<br/>peaks"] -.-> E
     style A fill:#dceef2,stroke:#287184,color:#102a33
     style B fill:#edf1f5,stroke:#64748b,color:#1e293b
     style C fill:#f4eee0,stroke:#94753b,color:#382d16
